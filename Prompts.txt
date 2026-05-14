@@ -1,0 +1,26 @@
+Prompts
+IA: GEMINI
+VERSION: GRATUITA
+
+1. Tengo una base de código en Java para procesar matrices de forma secuencial, como puedo transformar este bucle for en una implementación concurrente y Lambdas para cumplir con los requerimientos de programación
+
+2. cual es la mejor forma de asegurar que el hilo principal espere a que todos los hilos secundarios terminen de contar palabras en una matriz antes de imprimir el resultado
+
+3. Estoy teniendo problemas con la sincronización y la recolección de los resultados de mis hilos, ayudame a implementar una lista para el conteo total
+
+4. Revisa mis excepciones en este bloque de código concurrente
+
+5. Optimiza el siguiente código de búsqueda en matrices para que sea insensible a mayúsculas y minúsculas y maneje posibles valores nulos en las celdas.
+
+6. Perfecto con mi  código final corregido dime si ya estoy cumpliendo con todos los siguientes requerimientos:
+	
+	1. Implementación de hilos: Se permite utilizar la clase Thread, la interfaz Runnable o
+	programación funcional con Lambdas para definir las unidades de trabajo.
+	2. Sincronización: El hilo principal debe esperar a que todos los hilos finalicen antes de
+	consolidar el resultado global.
+	3. Comunicación y resultados: Cada hilo debe recibir los datos necesarios (fila/columna
+	y palabra buscada) y devolver su conteo parcial. El hilo principal será responsable de
+	sumar los resultados y mostrar el total.
+	4. Gestión de excepciones: Se debe implementar el manejo adecuado de excepciones.
+
+   caso contrario dime donde estoy fallando mas no me des el código. 

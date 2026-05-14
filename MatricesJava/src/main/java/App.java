@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.concurrent.*;
 
 public class App {
 
@@ -14,6 +14,7 @@ public class App {
 
         System.out.println("Iniciando búsqueda concurrente del término: \"" + terminoBusqueda + "\"");
 
+        ExecutorService executor = Executors.newFixedThreadPool(matriz.length);
         List<Future<Integer>> resultadosParciales = new ArrayList<>();
 
         try {
@@ -32,9 +33,11 @@ public class App {
                     return contador;
                 };
 
+                resultadosParciales.add(executor.submit(tarea));
             }
 
             int resultadoTotal = 0;
+            for (Future<Integer> futuro : resultadosParciales) {
                 try {
                     resultadoTotal += futuro.get();
                 } catch (InterruptedException | ExecutionException e) {
@@ -44,6 +47,8 @@ public class App {
 
             System.out.println("Resultado Total: La palabra \"" + terminoBusqueda + "\" aparece " + resultadoTotal + " veces.");
 
-        } 
+        } finally {
+            executor.shutdown();
+        }
     }
 }
